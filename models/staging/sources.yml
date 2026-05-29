@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_almacen             # El nombre del origen de datos
+    database: curso-dbt-497714    # El ID del proyecto en GCS
+    schema: Datos_DBT_2           # El dataset de BigQuery
+    loader: gcs                   # El motor o driver Google Cloud Storage
+
+    tables:
+      - name: meses               # El nombre que quiero que tengan las tablas
+        external:                 # Poner la ruta del bucket donde están los CSV
+          location: 'gs://almacen_gcs_pgl/*.csv'  # Con el * pondrá  todos los ficheros csv del bucket 
+          options:
+            format: csv
+            skip_leading_rows: 1  # Saltar el encabezado de la primera fila
